@@ -1,0 +1,145 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Video class
+class Video {
+    private String title;
+    private String uploader;
+    private int duration; // in seconds
+    private int views;
+
+    public Video(String title, String uploader, int duration) {
+        this.title = title;
+        this.uploader = uploader;
+        this.duration = duration;
+        this.views = 0; // default
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getViews() {
+        return views;
+    }
+
+    public void play() {
+        System.out.println("\n▶ Playing video: " + title);
+        System.out.println("Uploader: " + uploader);
+        System.out.println("Duration: " + duration + " seconds");
+        views++;
+        System.out.println("Views: " + views);
+        System.out.println("... Video ended ...\n");
+    }
+
+    public void displayInfo() {
+        System.out.println(title + " | Uploaded by: " + uploader + " | Duration: " + duration + "s | Views: " + views);
+    }
+}
+
+// MelonTube main app
+public class MelonTube {
+    private static ArrayList<Video> videos = new ArrayList<>();
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Preloaded videos
+        videos.add(new Video("Learning Java OOP", "Sid", 300));
+        videos.add(new Video("Intro to AI", "TechWorld", 600));
+        videos.add(new Video("Funny Cat Compilation", "AnimalPlanet", 200));
+        videos.add(new Video("Movie Trailer 2025", "MovieBuzz", 180));
+        videos.add(new Video("Interstellar Explained", "SpaceNerd", 900));
+
+        int choice;
+        do {
+            System.out.println("===== 🎬 Welcome to MelonTube =====");
+            System.out.println("1. Show All Videos");
+            System.out.println("2. Search Video");
+            System.out.println("3. Play a Video");
+            System.out.println("4. Show Trending Videos");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    showAllVideos();
+                    break;
+                case 2:
+                    System.out.print("Enter keyword to search: ");
+                    String keyword = sc.nextLine();
+                    searchVideo(keyword);
+                    break;
+                case 3:
+                    System.out.print("Enter video number to play: ");
+                    int videoNum = sc.nextInt();
+                    playVideo(videoNum);
+                    break;
+                case 4:
+                    showTrending();
+                    break;
+                case 5:
+                    System.out.println("Exiting MelonTube... Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+        } while (choice != 5);
+
+        sc.close();
+    }
+
+    // Method to show all videos
+    public static void showAllVideos() {
+        System.out.println("\n--- All Videos ---");
+        for (int i = 0; i < videos.size(); i++) {
+            System.out.print((i + 1) + ". ");
+            videos.get(i).displayInfo();
+        }
+        System.out.println();
+    }
+
+    // Method to search for videos
+    public static void searchVideo(String keyword) {
+        System.out.println("\n--- Search Results for '" + keyword + "' ---");
+        boolean found = false;
+        for (int i = 0; i < videos.size(); i++) {
+            if (videos.get(i).getTitle().toLowerCase().contains(keyword.toLowerCase())) {
+                System.out.print((i + 1) + ". ");
+                videos.get(i).displayInfo();
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No videos found.");
+        }
+        System.out.println();
+    }
+
+    // Method to play a selected video
+    public static void playVideo(int videoNum) {
+        if (videoNum > 0 && videoNum <= videos.size()) {
+            videos.get(videoNum - 1).play();
+        } else {
+            System.out.println("Invalid video number.\n");
+        }
+    }
+
+    // Method to show trending videos (views >= 1)
+    public static void showTrending() {
+        System.out.println("\n--- Trending Videos ---");
+        boolean found = false;
+        for (Video v : videos) {
+            if (v.getViews() > 0) {
+                v.displayInfo();
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No trending videos yet. Watch some first!");
+        }
+        System.out.println();
+    }
+}
